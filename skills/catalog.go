@@ -8,12 +8,12 @@ type Catalog interface {
 	Skills() []*Skill
 }
 
+var _ Catalog = (*CatalogImpl)(nil)
+
 // CatalogImpl represents a catalog of skills.
 type CatalogImpl struct {
-	// Skills is the list of skills in the catalog.
-	Skills []*Skill `yaml:"skills"`
-	// Opts is the options for creating the catalog.
-	Opts *CatalogImplOpts `yaml:"-"`
+	skills []*Skill         `yaml:"skills"`
+	opts   *CatalogImplOpts `yaml:"-"`
 }
 
 // CatalogOpt represents options for creating a Catalog.
@@ -46,21 +46,26 @@ func NewCatalog(opts ...CatalogOpt) *CatalogImpl {
 	}
 
 	catalog := new(CatalogImpl)
-	catalog.Opts = options
+	catalog.opts = options
 
 	return catalog
 }
 
 // Load loads the catalog from the configured roots.
 func (c *CatalogImpl) Load() error {
-	for _, root := range c.Opts.Roots {
+	for _, root := range c.opts.Roots {
 		skills, err := LoadSkills(root)
 		if err != nil {
 			return err
 		}
 
-		c.Skills = append(c.Skills, skills...)
+		c.skills = append(c.skills, skills...)
 	}
 
 	return nil
+}
+
+// Skills returns the list of skills in the catalog.
+func (c *CatalogImpl) Skills() []*Skill {
+	return c.skills
 }
