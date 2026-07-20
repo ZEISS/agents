@@ -3,7 +3,6 @@ package nats
 import (
 	"context"
 	"encoding/json"
-	"sync"
 	"time"
 
 	client "github.com/nats-io/nats.go"
@@ -111,13 +110,12 @@ func WithKeepaliveInterval(keepaliveInterval time.Duration) ServerOpt {
 
 // Server is a struct that holds the data for a NATS server.
 type Server struct {
-	nc    *client.Conn
 	owner string
 	name  string
-	opts  *ServerOpts
 
-	svc micro.Service
-	wg  sync.WaitGroup
+	opts *ServerOpts
+	nc   *client.Conn
+	svc  micro.Service
 }
 
 // NewServer creates a new NATS server with the given options.
@@ -144,7 +142,7 @@ func (s *Server) Start(ctx context.Context, ready server.ReadyFunc, run server.R
 	}
 }
 
-// startHeartbeats publishes heartbeats on agents.hb.{agent}.{owner}.{name}
+// startHeartbeats publishes heartbeats on agents.hb.{agent}.{owner}.{name}.
 func (s *Server) startHeartbeats(ctx context.Context, subject string, instanceID string) func() error {
 	return func() error {
 		ticker := time.NewTicker(time.Second)

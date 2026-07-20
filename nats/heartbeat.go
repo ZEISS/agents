@@ -60,7 +60,7 @@ func (m *HeartbeatManager) Start(ctx context.Context, ready server.ReadyFunc, ru
 			return err
 		}
 
-		defer sub.Unsubscribe()
+		defer sub.Unsubscribe() //nolint: errcheck
 		m.sub = sub
 
 		for msg := range msgs {

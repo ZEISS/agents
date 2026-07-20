@@ -11,9 +11,11 @@ tool (
 )
 
 require (
+	github.com/katallaxie/pkg v0.7.11
 	github.com/nats-io/nats.go v1.52.0
 	github.com/zeiss/pkg v0.2.0
 	github.com/zeiss/prompts v0.0.0-20260710190451-aceda458459d
+	go.yaml.in/yaml/v2 v2.4.4
 )
 
 require (
@@ -317,7 +319,6 @@ require (
 	github.com/jjti/go-spancheck v0.6.5 // indirect
 	github.com/julz/importas v0.2.0 // indirect
 	github.com/karamaru-alpha/copyloopvar v1.2.2 // indirect
-	github.com/katallaxie/pkg v0.7.11 // indirect
 	github.com/kevinburke/ssh_config v1.2.0 // indirect
 	github.com/kisielk/errcheck v1.10.0 // indirect
 	github.com/kkHAIKE/contextcheck v1.1.6 // indirect
@@ -489,7 +490,6 @@ require (
 	go.uber.org/atomic v1.11.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.28.0 // indirect
-	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.4 // indirect
 	go.yaml.in/yaml/v4 v4.0.0-rc.6 // indirect
 	gocloud.dev v0.46.0 // indirect

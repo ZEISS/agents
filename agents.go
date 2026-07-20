@@ -3,8 +3,13 @@ package agents
 import (
 	"context"
 
+	"github.com/katallaxie/pkg/slices"
 	"github.com/zeiss/pkg/server"
 	"github.com/zeiss/prompts"
+)
+
+const (
+	DefaultMaxTurns = 10
 )
 
 // Agent is an interface that defines the methods for a chat agent.
@@ -13,8 +18,8 @@ type Agent interface {
 	Name() string
 	// Description returns the description of the agent.
 	Description() string
-	// MaxIterations returns the maximum number of iterations for the agent.
-	MaxIterations(maxIterations ...int) int
+	// MaxTurns sets and returns the maximum number of turns for the agent.
+	MaxTurns(maxTurns ...int) int
 }
 
 var _ server.Listener = (*AgentImpl)(nil)
@@ -25,18 +30,18 @@ type AgentImpl struct {
 	description string
 	client      prompts.Client
 
-	maxIterations int
-	handoffs      map[string]*AgentImpl
+	maxTurns int
+	handoffs map[string]*AgentImpl
 }
 
 // New creates a new Agent with the given name and description.
 func New(client prompts.Client, name, description string) *AgentImpl {
 	return &AgentImpl{
-		name:          name,
-		description:   description,
-		client:        client,
-		maxIterations: 0,
-		handoffs:      make(map[string]*AgentImpl),
+		name:        name,
+		description: description,
+		client:      client,
+		maxTurns:    DefaultMaxTurns,
+		handoffs:    make(map[string]*AgentImpl),
 	}
 }
 
@@ -45,4 +50,14 @@ func (a *AgentImpl) Start(ctx context.Context, ready server.ReadyFunc, run serve
 	return func() error {
 		return nil
 	}
+}
+
+// MaxTurns sets and returns the maximum number of turns for the agent.
+func (a *AgentImpl) MaxTurns(maxTurns ...int) int {
+	if slices.GreaterThen(0, maxTurns...) {
+		return a.maxTurns
+	}
+	a.maxTurns = slices.First(maxTurns...)
+
+	return a.maxTurns
 }

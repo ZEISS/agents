@@ -13,8 +13,7 @@ type Client struct {
 }
 
 // ClientOpts is a struct that holds options for configuring a Client.
-type ClientOpts struct {
-}
+type ClientOpts struct{}
 
 // ClientOpt is a function that configures a Client.
 type ClientOpt func(*ClientOpts)
