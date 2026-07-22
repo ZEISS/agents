@@ -11,10 +11,10 @@ tool (
 )
 
 require (
-	github.com/katallaxie/pkg v0.7.11
 	github.com/nats-io/nats.go v1.52.0
+	github.com/stretchr/testify v1.11.1
 	github.com/zeiss/pkg v0.2.0
-	github.com/zeiss/prompts v0.0.0-20260710190451-aceda458459d
+	github.com/zeiss/prompts v0.0.0-20260722064043-080d42163c3c
 	go.yaml.in/yaml/v2 v2.4.4
 )
 
@@ -319,6 +319,7 @@ require (
 	github.com/jjti/go-spancheck v0.6.5 // indirect
 	github.com/julz/importas v0.2.0 // indirect
 	github.com/karamaru-alpha/copyloopvar v1.2.2 // indirect
+	github.com/katallaxie/pkg v0.7.11 // indirect
 	github.com/kevinburke/ssh_config v1.2.0 // indirect
 	github.com/kisielk/errcheck v1.10.0 // indirect
 	github.com/kkHAIKE/contextcheck v1.1.6 // indirect
@@ -442,7 +443,6 @@ require (
 	github.com/ssgreg/nlreturn/v2 v2.2.1 // indirect
 	github.com/stbenjam/no-sprintf-host-port v0.3.1 // indirect
 	github.com/stretchr/objx v0.5.3 // indirect
-	github.com/stretchr/testify v1.11.1 // indirect
 	github.com/subosito/gotenv v1.6.0 // indirect
 	github.com/tetafro/godot v1.5.6 // indirect
 	github.com/theupdateframework/go-tuf v0.7.0 // indirect
