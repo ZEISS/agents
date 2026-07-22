@@ -99,7 +99,6 @@ func (p *ParserImpl) Parse(r io.Reader) (*Skill, error) {
 // LoadSkills loads a skill by seeking skills files in the given path.
 func LoadSkills(path string) ([]*Skill, error) {
 	skills := make([]*Skill, 0)
-
 	parser := NewParser()
 
 	err := filepath.WalkDir(path, func(path string, d fs.DirEntry, err error) error {

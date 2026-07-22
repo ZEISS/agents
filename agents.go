@@ -4,13 +4,14 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/zeiss/agents/memory"
+	"github.com/zeiss/agents/sessions"
+	"github.com/zeiss/agents/tools"
 	"github.com/zeiss/agents/traces"
-	"github.com/zeiss/pkg/slices"
 	"github.com/zeiss/prompts"
 )
 
 const (
+	// DefaultMaxTurns is the default maximum number of turns for an agent.
 	DefaultMaxTurns = 10
 )
 
@@ -20,16 +21,8 @@ type Agent interface {
 	Name() string
 	// Description returns the description of the agent.
 	Description() string
-	// Memory returns the memory of the agent.
-	Memory(memory ...memory.Memory) memory.Memory
-	// MaxTurns sets and returns the maximum number of turns for the agent.
-	MaxTurns(maxTurns ...int) int
-	// Tools is adding tools to the agent.
-	Tools(tools ...prompts.Tool) []prompts.Tool
-	// Tracer sets and returns the tracer for the agent.
-	Tracer(tracer traces.Tracer) traces.Tracer
-	// Wait is waiting for the agent to complete its task.
-	Wait(ctx context.Context, msgs ...prompts.Input) (*Result, error)
+	// Run runs the agent with the given context and messages.
+	Run(ctx context.Context, msgs ...prompts.Input) (*Result, error)
 }
 
 // AgentError is an error that occurs when running an agent.
@@ -52,6 +45,61 @@ func NewAgentError(err error) *AgentError {
 	return &AgentError{Err: err}
 }
 
+// Opts are the options for creating an Agent.
+// The options are used to configure the agent's behavior.
+// The behavior should not be changed after the agent is created.
+type Opts struct {
+	// Prompts is the client for the agent.
+	Prompts prompts.Client
+	// Tools is the registry of tools for the agent.
+	Tools tools.Registry
+	// Tracer is the tracer for the agent.
+	Tracer traces.Tracer
+	// Session is the session for the agent.
+	Session sessions.Session
+	// MaxTurns is the maximum number of turns for the agent.
+	MaxTurns int
+}
+
+// Opt is a functional option for configuring an Agent.
+type Opt func(*Opts)
+
+// DefaultOpts returns the default options for an Agent.
+func DefaultOpts() *Opts {
+	return &Opts{
+		Tracer:   traces.Noop,
+		MaxTurns: DefaultMaxTurns,
+	}
+}
+
+// WithTools sets the tools for the agent.
+func WithTools(tools tools.Registry) Opt {
+	return func(opts *Opts) {
+		opts.Tools = tools
+	}
+}
+
+// WithTracer sets the tracer for the agent.
+func WithTracer(tracer traces.Tracer) Opt {
+	return func(opts *Opts) {
+		opts.Tracer = tracer
+	}
+}
+
+// WithMaxTurns sets the maximum number of turns for the agent.
+func WithMaxTurns(maxTurns int) Opt {
+	return func(opts *Opts) {
+		opts.MaxTurns = maxTurns
+	}
+}
+
+// WithPrompts sets the prompts for the agent.
+func WithPrompts(prompts prompts.Client) Opt {
+	return func(opts *Opts) {
+		opts.Prompts = prompts
+	}
+}
+
 // Result is the result of running an agent.
 type Result struct {
 	// Output is the output of the agent.
@@ -66,29 +114,40 @@ var _ Agent = (*AgentImpl)(nil)
 type AgentImpl struct {
 	name        string
 	description string
-	client      prompts.Client
-
-	memory   memory.Memory
-	maxTurns int
-	handoffs map[string]*AgentImpl
-	tools    []prompts.Tool
-
-	tracer traces.Tracer
+	opts        *Opts
+	subagents   map[string]Agent
 }
 
 // New creates a new Agent with the given name and description.
-func New(client prompts.Client, name, description string) *AgentImpl {
-	agent := new(AgentImpl)
+func New(name, description string, opts ...Opt) *AgentImpl {
+	options := DefaultOpts()
 
-	agent.handoffs = make(map[string]*AgentImpl)
-	agent.tools = make([]prompts.Tool, 0)
-	agent.tracer = traces.Noop
+	for _, opt := range opts {
+		opt(options)
+	}
+
+	agent := new(AgentImpl)
+	agent.opts = options
+	agent.name = name
+	agent.description = description
+	agent.subagents = make(map[string]Agent)
 
 	return agent
 }
 
-// Wait waits for the agent to complete its task.
-func (a *AgentImpl) Wait(ctx context.Context, msgs ...prompts.Input) (*Result, error) {
+// Description returns the description of the agent.
+func (a *AgentImpl) Description() string {
+	return a.description
+}
+
+// Name returns the name of the agent.
+func (a *AgentImpl) Name() string {
+	return a.name
+}
+
+// Run runs the agent with the given context and messages.
+// This is a blocking call that waits for the agent to complete its task.
+func (a *AgentImpl) Run(ctx context.Context, msgs ...prompts.Input) (*Result, error) {
 	ctx, cancel := context.WithCancel(ctx) // fork the context
 	defer cancel()
 
@@ -101,48 +160,4 @@ func (a *AgentImpl) run(ctx context.Context, msgs ...prompts.Input) (*Result, er
 	for {
 		generation++
 	}
-}
-
-// MaxTurns sets and returns the maximum number of turns for the agent.
-func (a *AgentImpl) MaxTurns(maxTurns ...int) int {
-	if slices.GreaterThen(0, maxTurns...) {
-		return a.maxTurns
-	}
-	a.maxTurns = slices.First(maxTurns...)
-
-	return a.maxTurns
-}
-
-// Memory sets the memory of the agent and returns
-func (a *AgentImpl) Memory(memory ...memory.Memory) memory.Memory {
-	if slices.GreaterThen(0, memory...) {
-		return a.memory
-	}
-	a.memory = slices.First(memory...)
-	return a.memory
-}
-
-// Tracer sets and returns the tracer for the agent.
-func (a *AgentImpl) Tracer(tracer traces.Tracer) traces.Tracer {
-	if tracer == nil {
-		return a.tracer
-	}
-	a.tracer = tracer
-	return a.tracer
-}
-
-// Tools adds tools to the agent.
-func (a *AgentImpl) Tools(tools ...prompts.Tool) []prompts.Tool {
-	a.tools = slices.Append(a.tools, tools...)
-	return a.tools
-}
-
-// Description returns the description of the agent.
-func (a *AgentImpl) Description() string {
-	return a.description
-}
-
-// Name returns the name of the agent.
-func (a *AgentImpl) Name() string {
-	return a.name
 }

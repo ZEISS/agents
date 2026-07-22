@@ -10,7 +10,7 @@ import (
 
 var (
 	// ErrNotFunctionTool is returned when a tool is not a function tool.
-	ErrNotFunctionTool = errors.New("agents: tool is not a function tool")
+	ErrNotFunctionTool = errors.New("agents: the tool is not a function tool")
 )
 
 // FunctionToolCallback is a function that can be called with a context and arguments.
