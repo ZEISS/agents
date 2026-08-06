@@ -6,9 +6,13 @@ import (
 	"time"
 
 	client "github.com/nats-io/nats.go"
-	"github.com/nats-io/nats.go/micro"
+	"github.com/zeiss/agents"
 	"github.com/zeiss/pkg/conv"
 	"github.com/zeiss/pkg/server"
+)
+
+const (
+	MaxPayload = "1MB"
 )
 
 const (
@@ -50,9 +54,7 @@ type ServerOpt func(*ServerOpts)
 // DefaultServerOpts are the default options for a Server.
 func DefaultServerOpts() *ServerOpts {
 	return &ServerOpts{
-		AgentID:           "carl",
-		Version:           "0.1.0",
-		MaxPayload:        "1MB",
+		MaxPayload:        MaxPayload,
 		AttachmentsOk:     true,
 		HeartbeatInterval: DefaultHeartbeatInterval,
 		KeepaliveInterval: DefaultKeepaliveInterval,
@@ -110,16 +112,13 @@ func WithKeepaliveInterval(keepaliveInterval time.Duration) ServerOpt {
 
 // Server is a struct that holds the data for a NATS server.
 type Server struct {
-	owner string
-	name  string
-
-	opts *ServerOpts
-	nc   *client.Conn
-	svc  micro.Service
+	agent agents.Agent
+	opts  *ServerOpts
+	nc    *client.Conn
 }
 
 // NewServer creates a new NATS server with the given options.
-func NewServer(opts ...ServerOpt) *Server {
+func NewServer(agent agents.Agent, opts ...ServerOpt) *Server {
 	options := DefaultServerOpts()
 
 	for _, opt := range opts {
@@ -128,6 +127,7 @@ func NewServer(opts ...ServerOpt) *Server {
 
 	s := new(Server)
 	s.opts = options
+	s.agent = agent
 
 	return s
 }
@@ -181,9 +181,8 @@ func (s *Server) startHeartbeats(ctx context.Context, subject string, instanceID
 
 func (s *Server) createHeartbeat(instanceID string) *Heartbeat {
 	return &Heartbeat{
-		Agent:      "",
-		Owner:      "",
-		Session:    "",
+		Agent:      s.agent.Name(),
+		Owner:      s.agent.Owner(),
 		InstanceID: instanceID,
 		Timestamp:  time.Now().UTC().Format(time.RFC3339),
 		IntervalS:  conv.Int(time.Second),

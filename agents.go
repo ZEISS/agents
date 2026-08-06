@@ -15,12 +15,17 @@ const (
 	DefaultMaxTurns = 10
 )
 
-// Agent is an interface that defines the methods for a chat agent.
+// Agent is an interface that defines the methods for an agent.
+// The agent is a loop that runs until the context is done
+// or the maximum number of turns is reached.
+// Every run is idepodent and can be retried without side effects.
 type Agent interface {
 	// Name returns the name of the agent.
 	Name() string
-	// Description returns the description of the agent.
-	Description() string
+	// Instance returns an identifier for the agent instance. (§3.4).
+	Instance() string
+	// Owner is the metadata.owner value.
+	Owner() string
 	// Run runs the agent with the given context and messages.
 	Run(ctx context.Context, msgs ...prompts.Input) (*Result, error)
 }
@@ -112,14 +117,16 @@ var _ Agent = (*AgentImpl)(nil)
 
 // AgentImpl runs a chat loop.
 type AgentImpl struct {
-	name        string
-	description string
-	opts        *Opts
-	subagents   map[string]Agent
+	name       string
+	instanceID string
+	owner      string
+
+	subagents map[string]Agent
+	opts      *Opts
 }
 
 // New creates a new Agent with the given name and description.
-func New(name, description string, opts ...Opt) *AgentImpl {
+func New(name, owner, instanceID string, opts ...Opt) *AgentImpl {
 	options := DefaultOpts()
 
 	for _, opt := range opts {
@@ -129,20 +136,26 @@ func New(name, description string, opts ...Opt) *AgentImpl {
 	agent := new(AgentImpl)
 	agent.opts = options
 	agent.name = name
-	agent.description = description
+	agent.owner = owner
+	agent.instanceID = instanceID
 	agent.subagents = make(map[string]Agent)
 
 	return agent
 }
 
-// Description returns the description of the agent.
-func (a *AgentImpl) Description() string {
-	return a.description
-}
-
 // Name returns the name of the agent.
 func (a *AgentImpl) Name() string {
 	return a.name
+}
+
+// Owner returns the owner of the agent.
+func (a *AgentImpl) Owner() string {
+	return a.owner
+}
+
+// Instance returns the instance ID of the agent.
+func (a *AgentImpl) Instance() string {
+	return a.instanceID
 }
 
 // Run runs the agent with the given context and messages.
@@ -152,10 +165,11 @@ func (a *AgentImpl) Run(ctx context.Context, msgs ...prompts.Input) (*Result, er
 	defer cancel()
 
 	result, err := a.run(ctx, msgs...)
+
 	return result, err
 }
 
-func (a *AgentImpl) run(ctx context.Context, msgs ...prompts.Input) (*Result, error) {
+func (a *AgentImpl) run(_ context.Context, _ ...prompts.Input) (*Result, error) {
 	generation := 0
 	for {
 		generation++

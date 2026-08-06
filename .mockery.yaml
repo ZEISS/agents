@@ -1,10 +1,14 @@
-inpackage: True
-with-expecter: true
-dir: mocks
+all: false
+dir: '{{.InterfaceDir}}'
+filename: mocks_test.go
+force-file-write: true
+formatter: goimports
+log-level: info
+structname: '{{.Mock}}{{.InterfaceName}}'
+pkgname: '{{.SrcPackageName}}'
+recursive: true
+template: testify
 packages:
-  github.com/zeiss/go-github:
+  github.com/zeiss/agents:
     config:
-    interfaces:
-      Doer:
-        config:
-testonly: True
+      all: true

@@ -1,69 +1,75 @@
 package tools
 
 import (
-	"context"
-	"errors"
+	"sync"
 
-	"github.com/zeiss/pkg/utilx"
-	"github.com/zeiss/prompts"
+	"github.com/zeiss/pkg/slices"
 )
-
-var (
-	// ErrNotFunctionTool is returned when a tool is not a function tool.
-	ErrNotFunctionTool = errors.New("agents: the tool is not a function tool")
-)
-
-// FunctionToolCallback is a function that can be called with a context and arguments.
-type FunctionToolCallback func(ctx context.Context, args ...any) (any, error)
 
 // Registry is an interface for registering tools with a function caller.
 type Registry interface {
 	// Register registers a tool with the given function.
-	Register(tool prompts.Tool, callback FunctionToolCallback) error
+	Register(tools ...Tool)
 	// Get returns the function for the given tool.
-	Get(name string) (FunctionToolCallback, bool)
+	Get(name string) (Tool, bool)
+	// List returns all registered tools.
+	List() []Tool
 	// Unregister removes the given tool from the registry.
-	Unregister(tool prompts.Tool) error
+	Unregister(tool ...Tool)
+	// Clear removes all tools from the registry.
+	Clear()
 }
 
 var _ Registry = (*RegistryImpl)(nil)
 
 // RegistryImpl is an implementation of the Registry interface.
 type RegistryImpl struct {
-	tools map[string]FunctionToolCallback
+	tools sync.Map
 }
 
 // NewRegistry returns a new RegistryImpl instance.
-func NewRegistry() Registry {
-	return &RegistryImpl{
-		tools: make(map[string]FunctionToolCallback),
-	}
+func NewRegistry() *RegistryImpl {
+	return &RegistryImpl{}
 }
 
 // Register registers a tool with the given function.
-func (r *RegistryImpl) Register(tool prompts.Tool, callback FunctionToolCallback) error {
-	funcTool := tool.GetFunctionTool()
-	if utilx.IsNil(funcTool) {
-		return ErrNotFunctionTool
+func (r *RegistryImpl) Register(tools ...Tool) {
+	for _, t := range tools {
+		r.tools.Store(t.Name(), t)
 	}
-	r.tools[funcTool.Function.Name] = callback
-
-	return nil
 }
 
 // Get returns the function for the given tool.
-func (r *RegistryImpl) Get(name string) (FunctionToolCallback, bool) {
-	callback, ok := r.tools[name]
-	return callback, ok
+func (r *RegistryImpl) Get(name string) (Tool, bool) {
+	tool, ok := r.tools.Load(name)
+
+	if !ok {
+		return nil, false
+	}
+
+	return tool.(Tool), ok
+}
+
+// List returns all registered tools.
+func (r *RegistryImpl) List() []Tool {
+	var tools []Tool
+
+	r.tools.Range(func(_, tool any) bool {
+		tools = slices.Append(tools, tool.(Tool))
+		return true
+	})
+
+	return tools
 }
 
 // Unregister removes the given tool from the registry.
-func (r *RegistryImpl) Unregister(tool prompts.Tool) error {
-	funcTool := tool.GetFunctionTool()
-	if utilx.IsNil(funcTool) {
-		return ErrNotFunctionTool
+func (r *RegistryImpl) Unregister(tools ...Tool) {
+	for _, t := range tools {
+		r.tools.Delete(t.Name())
 	}
-	delete(r.tools, funcTool.Function.Name)
+}
 
-	return nil
+// Clear removes all tools from the registry.
+func (r *RegistryImpl) Clear() {
+	r.tools.Clear()
 }

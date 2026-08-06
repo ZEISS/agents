@@ -110,9 +110,9 @@ func LoadSkills(path string) ([]*Skill, error) {
 			return nil
 		}
 
-		skill, err := parser.Parse(strings.NewReader(d.Name()))
-		if err != nil {
-			return err
+		skill, errr := parser.Parse(strings.NewReader(d.Name()))
+		if errr != nil {
+			return errr
 		}
 		skills = append(skills, skill)
 

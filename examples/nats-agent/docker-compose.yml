@@ -1,0 +1,50 @@
+services:
+
+  nats:
+      # Use the alpine variant so the in-container wget healthcheck works.
+      # The default scratch-based image has no shell or wget.
+      image: nats:alpine
+      container_name: nats
+      ports:
+        - "4222:4222"   # Client connections
+        - "8222:8222"   # HTTP monitoring
+        - "6222:6222"   # Cluster routing (for multi-node setups)
+      volumes:
+        # Mount configuration file as read-only
+        - ./nats.conf:/etc/nats/nats.conf:ro
+        # Named volume for JetStream data persistence
+        - nats-data:/data
+      command: ["-c", "/etc/nats/nats.conf"]
+      # Health check to verify NATS is responding
+      healthcheck:
+        test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"]
+        interval: 10s
+        timeout: 5s
+        retries: 3
+      networks:
+        - default
+      restart: unless-stopped
+
+  ollama:
+    image: docker.io/ollama/ollama:latest
+    ports:
+      - 7869:11434
+    volumes:
+      - .:/code
+      - ./.ollama/ollama:/root/.ollama
+    container_name: ollama
+    pull_policy: always
+    tty: true
+    restart: always
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+      - OLLAMA_HOST=0.0.0.0
+    networks:
+      - default
+
+volumes:
+  nats-data: {}
+
+networks:
+  default:
+    external: false
