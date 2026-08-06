@@ -5,6 +5,8 @@
 package sessions
 
 import (
+	"time"
+
 	mock "github.com/stretchr/testify/mock"
 )
 
@@ -33,50 +35,6 @@ type MockSession_Expecter struct {
 
 func (_m *MockSession) EXPECT() *MockSession_Expecter {
 	return &MockSession_Expecter{mock: &_m.Mock}
-}
-
-// Generation provides a mock function for the type MockSession
-func (_mock *MockSession) Generation() int {
-	ret := _mock.Called()
-
-	if len(ret) == 0 {
-		panic("no return value specified for Generation")
-	}
-
-	var r0 int
-	if returnFunc, ok := ret.Get(0).(func() int); ok {
-		r0 = returnFunc()
-	} else {
-		r0 = ret.Get(0).(int)
-	}
-	return r0
-}
-
-// MockSession_Generation_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Generation'
-type MockSession_Generation_Call struct {
-	*mock.Call
-}
-
-// Generation is a helper method to define mock.On call
-func (_e *MockSession_Expecter) Generation() *MockSession_Generation_Call {
-	return &MockSession_Generation_Call{Call: _e.mock.On("Generation")}
-}
-
-func (_c *MockSession_Generation_Call) Run(run func()) *MockSession_Generation_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		run()
-	})
-	return _c
-}
-
-func (_c *MockSession_Generation_Call) Return(n int) *MockSession_Generation_Call {
-	_c.Call.Return(n)
-	return _c
-}
-
-func (_c *MockSession_Generation_Call) RunAndReturn(run func() int) *MockSession_Generation_Call {
-	_c.Call.Return(run)
-	return _c
 }
 
 // ID provides a mock function for the type MockSession
@@ -123,46 +81,359 @@ func (_c *MockSession_ID_Call) RunAndReturn(run func() string) *MockSession_ID_C
 	return _c
 }
 
-// NextGeneration provides a mock function for the type MockSession
-func (_mock *MockSession) NextGeneration() int {
-	ret := _mock.Called()
+// Restore provides a mock function for the type MockSession
+func (_mock *MockSession) Restore(snapshot Snapshot) error {
+	ret := _mock.Called(snapshot)
 
 	if len(ret) == 0 {
-		panic("no return value specified for NextGeneration")
+		panic("no return value specified for Restore")
 	}
 
-	var r0 int
-	if returnFunc, ok := ret.Get(0).(func() int); ok {
-		r0 = returnFunc()
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(Snapshot) error); ok {
+		r0 = returnFunc(snapshot)
 	} else {
-		r0 = ret.Get(0).(int)
+		r0 = ret.Error(0)
 	}
 	return r0
 }
 
-// MockSession_NextGeneration_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'NextGeneration'
-type MockSession_NextGeneration_Call struct {
+// MockSession_Restore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Restore'
+type MockSession_Restore_Call struct {
 	*mock.Call
 }
 
-// NextGeneration is a helper method to define mock.On call
-func (_e *MockSession_Expecter) NextGeneration() *MockSession_NextGeneration_Call {
-	return &MockSession_NextGeneration_Call{Call: _e.mock.On("NextGeneration")}
+// Restore is a helper method to define mock.On call
+//   - snapshot Snapshot
+func (_e *MockSession_Expecter) Restore(snapshot any) *MockSession_Restore_Call {
+	return &MockSession_Restore_Call{Call: _e.mock.On("Restore", snapshot)}
 }
 
-func (_c *MockSession_NextGeneration_Call) Run(run func()) *MockSession_NextGeneration_Call {
+func (_c *MockSession_Restore_Call) Run(run func(snapshot Snapshot)) *MockSession_Restore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 Snapshot
+		if args[0] != nil {
+			arg0 = args[0].(Snapshot)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSession_Restore_Call) Return(err error) *MockSession_Restore_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockSession_Restore_Call) RunAndReturn(run func(snapshot Snapshot) error) *MockSession_Restore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// Snapshot provides a mock function for the type MockSession
+func (_mock *MockSession) Snapshot() (Snapshot, error) {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for Snapshot")
+	}
+
+	var r0 Snapshot
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func() (Snapshot, error)); ok {
+		return returnFunc()
+	}
+	if returnFunc, ok := ret.Get(0).(func() Snapshot); ok {
+		r0 = returnFunc()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(Snapshot)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func() error); ok {
+		r1 = returnFunc()
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockSession_Snapshot_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Snapshot'
+type MockSession_Snapshot_Call struct {
+	*mock.Call
+}
+
+// Snapshot is a helper method to define mock.On call
+func (_e *MockSession_Expecter) Snapshot() *MockSession_Snapshot_Call {
+	return &MockSession_Snapshot_Call{Call: _e.mock.On("Snapshot")}
+}
+
+func (_c *MockSession_Snapshot_Call) Run(run func()) *MockSession_Snapshot_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockSession_NextGeneration_Call) Return(n int) *MockSession_NextGeneration_Call {
-	_c.Call.Return(n)
+func (_c *MockSession_Snapshot_Call) Return(snapshot Snapshot, err error) *MockSession_Snapshot_Call {
+	_c.Call.Return(snapshot, err)
 	return _c
 }
 
-func (_c *MockSession_NextGeneration_Call) RunAndReturn(run func() int) *MockSession_NextGeneration_Call {
+func (_c *MockSession_Snapshot_Call) RunAndReturn(run func() (Snapshot, error)) *MockSession_Snapshot_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// NewMockSnapshot creates a new instance of MockSnapshot. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewMockSnapshot(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *MockSnapshot {
+	mock := &MockSnapshot{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() { mock.AssertExpectations(t) })
+
+	return mock
+}
+
+// MockSnapshot is an autogenerated mock type for the Snapshot type
+type MockSnapshot struct {
+	mock.Mock
+}
+
+type MockSnapshot_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *MockSnapshot) EXPECT() *MockSnapshot_Expecter {
+	return &MockSnapshot_Expecter{mock: &_m.Mock}
+}
+
+// AppData provides a mock function for the type MockSnapshot
+func (_mock *MockSnapshot) AppData() map[string]any {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for AppData")
+	}
+
+	var r0 map[string]any
+	if returnFunc, ok := ret.Get(0).(func() map[string]any); ok {
+		r0 = returnFunc()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]any)
+		}
+	}
+	return r0
+}
+
+// MockSnapshot_AppData_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'AppData'
+type MockSnapshot_AppData_Call struct {
+	*mock.Call
+}
+
+// AppData is a helper method to define mock.On call
+func (_e *MockSnapshot_Expecter) AppData() *MockSnapshot_AppData_Call {
+	return &MockSnapshot_AppData_Call{Call: _e.mock.On("AppData")}
+}
+
+func (_c *MockSnapshot_AppData_Call) Run(run func()) *MockSnapshot_AppData_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockSnapshot_AppData_Call) Return(stringToV map[string]any) *MockSnapshot_AppData_Call {
+	_c.Call.Return(stringToV)
+	return _c
+}
+
+func (_c *MockSnapshot_AppData_Call) RunAndReturn(run func() map[string]any) *MockSnapshot_AppData_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CreatedAt provides a mock function for the type MockSnapshot
+func (_mock *MockSnapshot) CreatedAt() time.Time {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for CreatedAt")
+	}
+
+	var r0 time.Time
+	if returnFunc, ok := ret.Get(0).(func() time.Time); ok {
+		r0 = returnFunc()
+	} else {
+		r0 = ret.Get(0).(time.Time)
+	}
+	return r0
+}
+
+// MockSnapshot_CreatedAt_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CreatedAt'
+type MockSnapshot_CreatedAt_Call struct {
+	*mock.Call
+}
+
+// CreatedAt is a helper method to define mock.On call
+func (_e *MockSnapshot_Expecter) CreatedAt() *MockSnapshot_CreatedAt_Call {
+	return &MockSnapshot_CreatedAt_Call{Call: _e.mock.On("CreatedAt")}
+}
+
+func (_c *MockSnapshot_CreatedAt_Call) Run(run func()) *MockSnapshot_CreatedAt_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockSnapshot_CreatedAt_Call) Return(time1 time.Time) *MockSnapshot_CreatedAt_Call {
+	_c.Call.Return(time1)
+	return _c
+}
+
+func (_c *MockSnapshot_CreatedAt_Call) RunAndReturn(run func() time.Time) *MockSnapshot_CreatedAt_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// Data provides a mock function for the type MockSnapshot
+func (_mock *MockSnapshot) Data() map[string]any {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for Data")
+	}
+
+	var r0 map[string]any
+	if returnFunc, ok := ret.Get(0).(func() map[string]any); ok {
+		r0 = returnFunc()
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(map[string]any)
+		}
+	}
+	return r0
+}
+
+// MockSnapshot_Data_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Data'
+type MockSnapshot_Data_Call struct {
+	*mock.Call
+}
+
+// Data is a helper method to define mock.On call
+func (_e *MockSnapshot_Expecter) Data() *MockSnapshot_Data_Call {
+	return &MockSnapshot_Data_Call{Call: _e.mock.On("Data")}
+}
+
+func (_c *MockSnapshot_Data_Call) Run(run func()) *MockSnapshot_Data_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockSnapshot_Data_Call) Return(stringToV map[string]any) *MockSnapshot_Data_Call {
+	_c.Call.Return(stringToV)
+	return _c
+}
+
+func (_c *MockSnapshot_Data_Call) RunAndReturn(run func() map[string]any) *MockSnapshot_Data_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SchemaVersion provides a mock function for the type MockSnapshot
+func (_mock *MockSnapshot) SchemaVersion() string {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for SchemaVersion")
+	}
+
+	var r0 string
+	if returnFunc, ok := ret.Get(0).(func() string); ok {
+		r0 = returnFunc()
+	} else {
+		r0 = ret.Get(0).(string)
+	}
+	return r0
+}
+
+// MockSnapshot_SchemaVersion_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SchemaVersion'
+type MockSnapshot_SchemaVersion_Call struct {
+	*mock.Call
+}
+
+// SchemaVersion is a helper method to define mock.On call
+func (_e *MockSnapshot_Expecter) SchemaVersion() *MockSnapshot_SchemaVersion_Call {
+	return &MockSnapshot_SchemaVersion_Call{Call: _e.mock.On("SchemaVersion")}
+}
+
+func (_c *MockSnapshot_SchemaVersion_Call) Run(run func()) *MockSnapshot_SchemaVersion_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockSnapshot_SchemaVersion_Call) Return(s string) *MockSnapshot_SchemaVersion_Call {
+	_c.Call.Return(s)
+	return _c
+}
+
+func (_c *MockSnapshot_SchemaVersion_Call) RunAndReturn(run func() string) *MockSnapshot_SchemaVersion_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// Scope provides a mock function for the type MockSnapshot
+func (_mock *MockSnapshot) Scope() Scope {
+	ret := _mock.Called()
+
+	if len(ret) == 0 {
+		panic("no return value specified for Scope")
+	}
+
+	var r0 Scope
+	if returnFunc, ok := ret.Get(0).(func() Scope); ok {
+		r0 = returnFunc()
+	} else {
+		r0 = ret.Get(0).(Scope)
+	}
+	return r0
+}
+
+// MockSnapshot_Scope_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Scope'
+type MockSnapshot_Scope_Call struct {
+	*mock.Call
+}
+
+// Scope is a helper method to define mock.On call
+func (_e *MockSnapshot_Expecter) Scope() *MockSnapshot_Scope_Call {
+	return &MockSnapshot_Scope_Call{Call: _e.mock.On("Scope")}
+}
+
+func (_c *MockSnapshot_Scope_Call) Run(run func()) *MockSnapshot_Scope_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run()
+	})
+	return _c
+}
+
+func (_c *MockSnapshot_Scope_Call) Return(scope Scope) *MockSnapshot_Scope_Call {
+	_c.Call.Return(scope)
+	return _c
+}
+
+func (_c *MockSnapshot_Scope_Call) RunAndReturn(run func() Scope) *MockSnapshot_Scope_Call {
 	_c.Call.Return(run)
 	return _c
 }

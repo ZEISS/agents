@@ -38,12 +38,12 @@ func (_m *MockAgent) EXPECT() *MockAgent_Expecter {
 	return &MockAgent_Expecter{mock: &_m.Mock}
 }
 
-// Instance provides a mock function for the type MockAgent
-func (_mock *MockAgent) Instance() string {
+// ID provides a mock function for the type MockAgent
+func (_mock *MockAgent) ID() string {
 	ret := _mock.Called()
 
 	if len(ret) == 0 {
-		panic("no return value specified for Instance")
+		panic("no return value specified for ID")
 	}
 
 	var r0 string
@@ -55,29 +55,29 @@ func (_mock *MockAgent) Instance() string {
 	return r0
 }
 
-// MockAgent_Instance_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Instance'
-type MockAgent_Instance_Call struct {
+// MockAgent_ID_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ID'
+type MockAgent_ID_Call struct {
 	*mock.Call
 }
 
-// Instance is a helper method to define mock.On call
-func (_e *MockAgent_Expecter) Instance() *MockAgent_Instance_Call {
-	return &MockAgent_Instance_Call{Call: _e.mock.On("Instance")}
+// ID is a helper method to define mock.On call
+func (_e *MockAgent_Expecter) ID() *MockAgent_ID_Call {
+	return &MockAgent_ID_Call{Call: _e.mock.On("ID")}
 }
 
-func (_c *MockAgent_Instance_Call) Run(run func()) *MockAgent_Instance_Call {
+func (_c *MockAgent_ID_Call) Run(run func()) *MockAgent_ID_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		run()
 	})
 	return _c
 }
 
-func (_c *MockAgent_Instance_Call) Return(s string) *MockAgent_Instance_Call {
+func (_c *MockAgent_ID_Call) Return(s string) *MockAgent_ID_Call {
 	_c.Call.Return(s)
 	return _c
 }
 
-func (_c *MockAgent_Instance_Call) RunAndReturn(run func() string) *MockAgent_Instance_Call {
+func (_c *MockAgent_ID_Call) RunAndReturn(run func() string) *MockAgent_ID_Call {
 	_c.Call.Return(run)
 	return _c
 }

@@ -7,6 +7,7 @@ import (
 	"github.com/zeiss/agents/sessions"
 	"github.com/zeiss/agents/tools"
 	"github.com/zeiss/agents/traces"
+
 	"github.com/zeiss/prompts"
 )
 
@@ -20,10 +21,10 @@ const (
 // or the maximum number of turns is reached.
 // Every run is idepodent and can be retried without side effects.
 type Agent interface {
+	// ID returns the identifier for the agent instance. (§3.4).
+	ID() string
 	// Name returns the name of the agent.
 	Name() string
-	// Instance returns an identifier for the agent instance. (§3.4).
-	Instance() string
 	// Owner is the metadata.owner value.
 	Owner() string
 	// Run runs the agent with the given context and messages.
@@ -117,16 +118,16 @@ var _ Agent = (*AgentImpl)(nil)
 
 // AgentImpl runs a chat loop.
 type AgentImpl struct {
-	name       string
-	instanceID string
-	owner      string
+	name  string
+	id    string
+	owner string
 
 	subagents map[string]Agent
 	opts      *Opts
 }
 
 // New creates a new Agent with the given name and description.
-func New(name, owner, instanceID string, opts ...Opt) *AgentImpl {
+func New(name, owner, id string, opts ...Opt) *AgentImpl {
 	options := DefaultOpts()
 
 	for _, opt := range opts {
@@ -137,7 +138,7 @@ func New(name, owner, instanceID string, opts ...Opt) *AgentImpl {
 	agent.opts = options
 	agent.name = name
 	agent.owner = owner
-	agent.instanceID = instanceID
+	agent.id = id
 	agent.subagents = make(map[string]Agent)
 
 	return agent
@@ -153,9 +154,9 @@ func (a *AgentImpl) Owner() string {
 	return a.owner
 }
 
-// Instance returns the instance ID of the agent.
-func (a *AgentImpl) Instance() string {
-	return a.instanceID
+// ID returns the ID of the agent.
+func (a *AgentImpl) ID() string {
+	return a.id
 }
 
 // Run runs the agent with the given context and messages.
