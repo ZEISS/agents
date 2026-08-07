@@ -1,19 +1,23 @@
 package skills
 
+import "sync"
+
 // Catalog represents a catalog of skills.
 type Catalog interface {
 	// Load loads the catalog from the configured roots.
 	Load() error
 	// Skills returns the list of skills in the catalog.
-	Skills() []*Skill
+	Skills() []Skill
+	// Clear clears the catalog of skills.
+	Clear()
 }
 
 var _ Catalog = (*CatalogImpl)(nil)
 
 // CatalogImpl represents a catalog of skills.
 type CatalogImpl struct {
-	skills []*Skill         `yaml:"skills"`
-	opts   *CatalogImplOpts `yaml:"-"`
+	skills sync.Map
+	opts   *CatalogImplOpts
 }
 
 // CatalogOpt represents options for creating a Catalog.
@@ -59,13 +63,27 @@ func (c *CatalogImpl) Load() error {
 			return err
 		}
 
-		c.skills = append(c.skills, skills...)
+		for _, skill := range skills {
+			c.skills.Store(skill.Name, skill)
+		}
 	}
 
 	return nil
 }
 
 // Skills returns the list of skills in the catalog.
-func (c *CatalogImpl) Skills() []*Skill {
-	return c.skills
+func (c *CatalogImpl) Skills() []Skill {
+	var skills []Skill
+
+	c.skills.Range(func(_, skill any) bool {
+		skills = append(skills, skill.(Skill))
+		return true
+	})
+
+	return skills
+}
+
+// Clear clears the catalog of skills.
+func (c *CatalogImpl) Clear() {
+	c.skills.Clear()
 }

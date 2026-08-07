@@ -14,7 +14,15 @@ func TestParserSkill(t *testing.T) {
 		name        string
 		description string
 		markdown    string
-		expected    *skills.Skill
+		expected    struct {
+			Name          string         `yaml:"name"`
+			Description   string         `yaml:"description"`
+			License       string         `yaml:"license"`
+			Compatibility string         `yaml:"compatibility"`
+			Metadata      map[string]any `yaml:"metadata"`
+			AllowedTools  string         `yaml:"allowed-tools"`
+			Body          string         `yaml:"body"`
+		}
 		wantErr     bool
 		expectedErr error
 	}{
@@ -33,7 +41,15 @@ metadata:
 allowed-tools: pdftk pdftotext
 ---
 BODY`,
-			expected: &skills.Skill{
+			expected: struct {
+				Name          string         `yaml:"name"`
+				Description   string         `yaml:"description"`
+				License       string         `yaml:"license"`
+				Compatibility string         `yaml:"compatibility"`
+				Metadata      map[string]any `yaml:"metadata"`
+				AllowedTools  string         `yaml:"allowed-tools"`
+				Body          string         `yaml:"body"`
+			}{
 				Name:          "pdf-processing",
 				Description:   "Extract text and tables from PDF files, fill forms, merge documents.",
 				License:       "Apache-2.0",
@@ -61,7 +77,13 @@ BODY`,
 			}
 
 			require.NoError(t, err)
-			require.Equal(t, tt.expected, s)
+			require.Equal(t, tt.expected.Body, s.Body())
+			require.Equal(t, tt.expected.Name, s.Name())
+			require.Equal(t, tt.expected.Description, s.Description())
+			require.Equal(t, tt.expected.License, s.License())
+			require.Equal(t, tt.expected.Compatibility, s.Compatibility())
+			require.Equal(t, tt.expected.Metadata, s.Metadata())
+			require.Equal(t, tt.expected.AllowedTools, s.AllowedTools())
 		})
 	}
 }
