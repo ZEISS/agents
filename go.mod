@@ -16,7 +16,7 @@ require (
 	github.com/nats-io/nats.go v1.52.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.11.1
-	github.com/zeiss/pkg v0.2.0
+	github.com/zeiss/pkg v0.2.1
 	github.com/zeiss/prompts v0.0.0-20260722064043-080d42163c3c
 	go.yaml.in/yaml/v2 v2.4.4
 )
