@@ -1,0 +1,11 @@
+apiVersion: agents.zeiss.com/v1alpha1
+kind: NatsOperator
+metadata:
+  labels:
+    app.kubernetes.io/name: natsoperator
+    app.kubernetes.io/instance: natsoperator-sample
+    app.kubernetes.io/part-of: agents-operator
+    app.kubernetes.io/managed-by: kustomize
+    app.kubernetes.io/created-by: agents-operator
+  name: natsoperator-sample
+spec:

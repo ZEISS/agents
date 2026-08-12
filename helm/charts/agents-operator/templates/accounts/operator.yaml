@@ -1,0 +1,25 @@
+{{- if .Values.config.operator.create }}
+apiVersion: agents.zeiss.com/v1alpha1
+kind: NatsKey
+metadata:
+  name: {{ include "agents-operator.name" . }}-operator-private-key
+spec:
+  type: Operator
+---
+apiVersion: agents.zeiss.com/v1alpha1
+kind: NatsKey
+metadata:
+  name: {{ include "agents-operator.name" . }}-operator-signing-key
+spec:
+  type: Operator
+---
+apiVersion: agents.zeiss.com/v1alpha1
+kind: NatsOperator
+metadata:
+  name: {{ include "agents-operator.name" . }}
+spec:
+  privateKey:
+    name: {{ include "agents-operator.name" . }}-operator-private-key
+  signingKeys:
+    - name: {{ include "agents-operator.name" . }}-operator-signing-key
+{{- end }}
