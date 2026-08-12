@@ -2,10 +2,12 @@
 
 # Go variables
 GO 					?= go
+GO_KUSTOMIZE 		?= $(GO_TOOL)sigs.k8s.io/kustomize/kustomize/v5
 GO_RELEASER 		?= $(GO_TOOL) github.com/goreleaser/goreleaser
 GO_LINT 			?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 GO_TOOL 			?= $(GO) tool
 GO_TEST 			?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
+GO_GENREF			?= $(GO_TOOL) github.com/kubernetes-sigs/reference-docs/genref
 
 .PHONY: build
 build: ## Build the binary file.
