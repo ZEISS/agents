@@ -1,16 +1,19 @@
 .DEFAULT_GOAL := build
 
 # Go variables
-GO 					?= go
-GO_KUSTOMIZE 		?= $(GO_TOOL) sigs.k8s.io/kustomize/kustomize/v5
-GO_RELEASER 		?= $(GO_TOOL) github.com/goreleaser/goreleaser/v2
+GO 						?= go
+GO_KUSTOMIZE 	?= $(GO_TOOL) sigs.k8s.io/kustomize/kustomize/v5
+GO_RELEASER 	?= $(GO_TOOL) github.com/goreleaser/goreleaser/v2
 GO_LINT 			?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 GO_TOOL 			?= $(GO) tool
 GO_TEST 			?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
 GO_GENREF			?= $(GO_TOOL) github.com/kubernetes-sigs/reference-docs/genref
+GO_KIND				?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
 
 # Variables
 BASE_DIR			?= $(CURDIR)
+
+ARGS = $(foreach a,$($(subst -,_,$1)_args),$(if $(value $a),$a="$($a)"))
 
 .PHONY: build
 build: ## Build the binary file.
@@ -45,6 +48,10 @@ lint: ## Run lint.
 .PHONY: fix
 fix: ## Run lint auto-fixes.
 	$(GO_LINT) run --fix --timeout 5m -c .golangci.yml
+
+.PHONY: kind-setup
+kind-setup: ## Run kind setup.
+	$(GO_KIND) create cluster --config cluster.yaml
 
 .PHONY: clean
 clean: ## Remove previous build.

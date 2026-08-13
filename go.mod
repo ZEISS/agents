@@ -17,6 +17,7 @@ tool (
 	mvdan.cc/gofumpt
 	sigs.k8s.io/controller-tools/cmd/controller-gen
 	sigs.k8s.io/kustomize/kustomize/v5
+	sigs.k8s.io/kind/cmd/kind
 )
 
 require (
