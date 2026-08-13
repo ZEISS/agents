@@ -15,7 +15,22 @@ const (
 )
 
 // AgentSpec defines the desired state of Agent
-type AgentSpec struct{}
+type AgentSpec struct {
+	// ID is the unique identifier for the agent.
+	ID string `json:"id" validate:"required"`
+	// Name is the human-readable name of the agent.
+	Name string `json:"name" validate:"required"`
+	// Owner is the owner of the agent.
+	Owner string `json:"owner" validate:"required"`
+	// Instructions is the instructions for the agent.
+	Instructions string `json:"instructions" validate:"required"`
+	// Rules is a list of rules for the agent.
+	RulesRefs []string `json:"rulesRefs"`
+	// SkillsRefs is a list of skill references for the agent.
+	SkillsRefs []string `json:"skillsRefs"`
+	// ModelRefs is a list of model references for the agent.
+	ModelRefs []string `json:"modelRefs"`
+}
 
 // AgentStatus defines the observed state of Agent
 type AgentStatus struct {

@@ -1,14 +1,15 @@
 .DEFAULT_GOAL := build
 
 # Go variables
-GO 						?= go
+GO 				?= go
+GO_TOOL 		?= $(GO) tool
 GO_KUSTOMIZE 	?= $(GO_TOOL) sigs.k8s.io/kustomize/kustomize/v5
 GO_RELEASER 	?= $(GO_TOOL) github.com/goreleaser/goreleaser/v2
-GO_LINT 			?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
-GO_TOOL 			?= $(GO) tool
-GO_TEST 			?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
-GO_GENREF			?= $(GO_TOOL) github.com/kubernetes-sigs/reference-docs/genref
-GO_KIND				?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
+GO_LINT 		?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
+GO_TEST 		?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
+GO_GENREF		?= $(GO_TOOL) github.com/kubernetes-sigs/reference-docs/genref
+GO_KIND			?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
+GO_CRDDOCS		?= $(GO_TOOL) github.com/giantswarm/crd-docs-generator
 
 # Variables
 BASE_DIR			?= $(CURDIR)
@@ -23,6 +24,10 @@ build: ## Build the binary file.
 generate: mocks ## Generate code.
 	$(GO) generate ./...
 	$(GO_KUSTOMIZE) build manifests/crd > $(BASE_DIR)/helm/charts/agents-operator/crds/crds.yaml
+
+.PHONY: docs
+docs: ## Generate CRD documentation.
+	$(GO_CRDDOCS) --config docs/config.yml
 
 .PHONY: mocks
 mocks: ## Generate mocks.

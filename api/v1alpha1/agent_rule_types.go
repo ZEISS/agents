@@ -16,7 +16,16 @@ const (
 )
 
 // AgentRuleSpec defines the desired state of AgentRule
-type AgentRuleSpec struct{}
+type AgentRuleSpec struct {
+	// ID is the unique identifier of the rule.
+	ID string `json:"id" validate:"required"`
+	// Name is the name of the rule.
+	Name string `json:"name" validate:"required"`
+	// Description is the description of the rule.
+	Description string `json:"description"`
+	// Rules is a list of rules for the rule.
+	Rules map[string][]string `json:"rules" validate:"required"`
+}
 
 // AgentRuleStatus defines the observed state of AgentRule
 type AgentRuleStatus struct {

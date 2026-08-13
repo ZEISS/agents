@@ -16,7 +16,28 @@ const (
 )
 
 // AgentSkillSpec defines the desired state of AgentSkill
-type AgentSkillSpec struct{}
+type AgentSkillSpec struct {
+	// The unique identifier of the skill.
+	ID string `json:"id" validate:"required"`
+	// The name of the skill.
+	Name string `json:"name" validate:"required"`
+	// Description of the skill.
+	Description string `json:"description"`
+	// License of the skill.
+	License string `json:"license"`
+	// Compatibility of the skill.
+	Compatibility string `json:"compatibility"`
+	// Metadata of the skill.
+	Metadata map[string]string `json:"metadata"`
+	// AllowedTools is a list of tools allowed for the skill.
+	AllowedTools []string `json:"allowedTools"`
+	// Body of the skill.
+	Body string `json:"body" validate:"required"`
+	// ScriptRefs is a list of script references for the skill.
+	ScriptRefs []string `json:"scriptRefs"`
+	// ReferenceRefs is a list of reference references for the skill.
+	ReferenceRefs []string `json:"referenceRefs"`
+}
 
 // AgentSkillStatus defines the observed state of AgentSkill
 type AgentSkillStatus struct {

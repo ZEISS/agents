@@ -16,7 +16,16 @@ const (
 )
 
 // AgentModelSpec defines the desired state of AgentModel
-type AgentModelSpec struct{}
+type AgentModelSpec struct {
+	// ID is the unique identifier for the model.
+	ID string `json:"id" validate:"required"`
+	// Name is the human-readable name of the model.
+	Name string `json:"name" validate:"required"`
+	// Classifier is the classifier for the model.
+	Classifier string `json:"classifier"`
+	// Priority is the priority of the model.
+	Priority int `json:"priority"`
+}
 
 // AgentModelStatus defines the observed state of AgentModel
 type AgentModelStatus struct {

@@ -38,6 +38,57 @@ spec:
             type: object
           spec:
             description: AgentSkillSpec defines the desired state of AgentSkill
+            properties:
+              allowedTools:
+                description: AllowedTools is a list of tools allowed for the skill.
+                items:
+                  type: string
+                type: array
+              body:
+                description: Body of the skill.
+                type: string
+              compatibility:
+                description: Compatibility of the skill.
+                type: string
+              description:
+                description: Description of the skill.
+                type: string
+              id:
+                description: The unique identifier of the skill.
+                type: string
+              license:
+                description: License of the skill.
+                type: string
+              metadata:
+                additionalProperties:
+                  type: string
+                description: Metadata of the skill.
+                type: object
+              name:
+                description: The name of the skill.
+                type: string
+              referenceRefs:
+                description: ReferenceRefs is a list of reference references for the
+                  skill.
+                items:
+                  type: string
+                type: array
+              scriptRefs:
+                description: ScriptRefs is a list of script references for the skill.
+                items:
+                  type: string
+                type: array
+            required:
+            - allowedTools
+            - body
+            - compatibility
+            - description
+            - id
+            - license
+            - metadata
+            - name
+            - referenceRefs
+            - scriptRefs
             type: object
           status:
             description: AgentSkillStatus defines the observed state of AgentSkill
