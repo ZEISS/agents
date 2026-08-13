@@ -1,13 +1,52 @@
+version: 2
+
 before:
   hooks:
     - go mod tidy
+
 builds:
-  - skip: true
+  - id: operator
+    binary: operator
+    main: cmd/operator/main.go
+    goos:
+      - linux
+    goarch:
+      - amd64
+      - arm
+      - arm64
+    ignore:
+      - goos: darwin
+        goarch: 386
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X main.version={{.Version}} -X main.commit={{.Commit}} -X main.date={{.Date}}
+    no_unique_dist_dir: true
+
+dockers_v2:
+  - id: operator
+    dockerfile: Dockerfile
+    images:
+      - "{{ .Env.DOCKER_IMAGE_REPO }}/operator"
+    tags:
+      - "{{ .Version }}"
+      - latest
+    ids:
+      - operator
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      "org.opencontainers.image.created": "{{.Date}}"
+      "org.opencontainers.image.revision": "{{.FullCommit}}"
+      "org.opencontainers.image.version": "{{.Version}}"
+
 release:
   header: |
     ## Changelog ({{ .Date }})
 
     Welcome to this new release! We hope you enjoy the changes we've made.
+
 changelog:
   groups:
     - title: Features
@@ -24,3 +63,15 @@ changelog:
       - "^docs:"
       - typo
       - (?i)foo
+
+archives:
+  - id: operator
+    builds:
+      - operator
+    name_template: "operator_{{.Version}}_{{.Os}}_{{.Arch}}"
+
+snapshot:
+  name_template: "{{.Tag}}"
+
+checksum:
+  name_template: "agents_checksums.txt"

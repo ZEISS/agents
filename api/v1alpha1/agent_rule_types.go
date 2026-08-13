@@ -12,6 +12,7 @@ const (
 	RulePhaseCreating     RulePhase = "Creating"
 	RulePhaseSynchronized RulePhase = "Synchronized"
 	RulePhaseFailed       RulePhase = "Failed"
+	RulePhasePaused       RulePhase = "Paused"
 )
 
 // AgentRuleSpec defines the desired state of AgentRule

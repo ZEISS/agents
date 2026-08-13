@@ -12,6 +12,7 @@ const (
 	ModelPhaseCreating     ModelPhase = "Creating"
 	ModelPhaseSynchronized ModelPhase = "Synchronized"
 	ModelPhaseFailed       ModelPhase = "Failed"
+	ModelPhasePaused       ModelPhase = "Paused"
 )
 
 // AgentModelSpec defines the desired state of AgentModel

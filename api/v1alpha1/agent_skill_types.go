@@ -12,6 +12,7 @@ const (
 	SkillPhaseCreating     SkillPhase = "Creating"
 	SkillPhaseSynchronized SkillPhase = "Synchronized"
 	SkillPhaseFailed       SkillPhase = "Failed"
+	SkillPhasePaused       SkillPhase = "Paused"
 )
 
 // AgentSkillSpec defines the desired state of AgentSkill

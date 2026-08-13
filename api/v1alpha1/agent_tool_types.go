@@ -12,6 +12,7 @@ const (
 	ToolPhaseCreating     ToolPhase = "Creating"
 	ToolPhaseSynchronized ToolPhase = "Synchronized"
 	ToolPhaseFailed       ToolPhase = "Failed"
+	ToolPhasePaused       ToolPhase = "Paused"
 )
 
 // AgentToolSpec defines the desired state of AgentTool
