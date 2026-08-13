@@ -48,7 +48,7 @@ type MockTracer_Trace_Call struct {
 
 // Trace is a helper method to define mock.On call
 //   - event Event
-func (_e *MockTracer_Expecter) Trace(event any) *MockTracer_Trace_Call {
+func (_e *MockTracer_Expecter) Trace(event interface{}) *MockTracer_Trace_Call {
 	return &MockTracer_Trace_Call{Call: _e.mock.On("Trace", event)}
 }
 

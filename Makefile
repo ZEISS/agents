@@ -20,7 +20,7 @@ build: ## Build the binary file.
 	$(GO_RELEASER) build --snapshot --clean
 
 .PHONY: generate
-generate: ## Generate code.
+generate: mocks ## Generate code.
 	$(GO) generate ./...
 	$(GO_KUSTOMIZE) build manifests/crd > $(BASE_DIR)/helm/charts/agents-operator/crds/crds.yaml
 

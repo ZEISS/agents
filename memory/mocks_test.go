@@ -62,7 +62,7 @@ type MockMemory_Clear_Call struct {
 
 // Clear is a helper method to define mock.On call
 //   - ctx context.Context
-func (_e *MockMemory_Expecter) Clear(ctx any) *MockMemory_Clear_Call {
+func (_e *MockMemory_Expecter) Clear(ctx interface{}) *MockMemory_Clear_Call {
 	return &MockMemory_Clear_Call{Call: _e.mock.On("Clear", ctx)}
 }
 
@@ -125,7 +125,7 @@ type MockMemory_Get_Call struct {
 // Get is a helper method to define mock.On call
 //   - ctx context.Context
 //   - limit int
-func (_e *MockMemory_Expecter) Get(ctx any, limit any) *MockMemory_Get_Call {
+func (_e *MockMemory_Expecter) Get(ctx interface{}, limit interface{}) *MockMemory_Get_Call {
 	return &MockMemory_Get_Call{Call: _e.mock.On("Get", ctx, limit)}
 }
 
@@ -194,7 +194,7 @@ type MockMemory_Search_Call struct {
 //   - ctx context.Context
 //   - query string
 //   - limit int
-func (_e *MockMemory_Expecter) Search(ctx any, query any, limit any) *MockMemory_Search_Call {
+func (_e *MockMemory_Expecter) Search(ctx interface{}, query interface{}, limit interface{}) *MockMemory_Search_Call {
 	return &MockMemory_Search_Call{Call: _e.mock.On("Search", ctx, query, limit)}
 }
 
@@ -256,7 +256,7 @@ type MockMemory_Store_Call struct {
 // Store is a helper method to define mock.On call
 //   - ctx context.Context
 //   - messages []prompts.Prompt
-func (_e *MockMemory_Expecter) Store(ctx any, messages any) *MockMemory_Store_Call {
+func (_e *MockMemory_Expecter) Store(ctx interface{}, messages interface{}) *MockMemory_Store_Call {
 	return &MockMemory_Store_Call{Call: _e.mock.On("Store", ctx, messages)}
 }
 

@@ -105,7 +105,7 @@ type MockSession_Restore_Call struct {
 
 // Restore is a helper method to define mock.On call
 //   - snapshot Snapshot
-func (_e *MockSession_Expecter) Restore(snapshot any) *MockSession_Restore_Call {
+func (_e *MockSession_Expecter) Restore(snapshot interface{}) *MockSession_Restore_Call {
 	return &MockSession_Restore_Call{Call: _e.mock.On("Restore", snapshot)}
 }
 

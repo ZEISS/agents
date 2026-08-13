@@ -212,9 +212,9 @@ type MockAgent_Run_Call struct {
 // Run is a helper method to define mock.On call
 //   - ctx context.Context
 //   - msgs ...prompts.Input
-func (_e *MockAgent_Expecter) Run(ctx any, msgs ...any) *MockAgent_Run_Call {
+func (_e *MockAgent_Expecter) Run(ctx interface{}, msgs ...interface{}) *MockAgent_Run_Call {
 	return &MockAgent_Run_Call{Call: _e.mock.On("Run",
-		append([]any{ctx}, msgs...)...)}
+		append([]interface{}{ctx}, msgs...)...)}
 }
 
 func (_c *MockAgent_Run_Call) Run(run func(ctx context.Context, msgs ...prompts.Input)) *MockAgent_Run_Call {
