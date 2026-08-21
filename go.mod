@@ -24,7 +24,7 @@ require (
 	github.com/katallaxie/pkg v0.7.11
 	github.com/nats-io/nats.go v1.53.1
 	github.com/spf13/cobra v1.10.2
-	github.com/stretchr/testify v1.12.0
+	github.com/stretchr/testify v1.12.1
 	github.com/zeiss/pkg v0.2.1
 	github.com/zeiss/prompts v0.0.0-20260809105640-fc1e77700f15
 	go.yaml.in/yaml/v2 v2.4.4
