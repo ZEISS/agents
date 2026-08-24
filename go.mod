@@ -28,9 +28,9 @@ require (
 	github.com/zeiss/pkg v0.2.1
 	github.com/zeiss/prompts v0.0.0-20260809105640-fc1e77700f15
 	go.yaml.in/yaml/v2 v2.4.4
-	k8s.io/api v0.36.3
-	k8s.io/apimachinery v0.36.3
-	k8s.io/client-go v0.36.3
+	k8s.io/api v0.36.4
+	k8s.io/apimachinery v0.36.4
+	k8s.io/client-go v0.36.4
 	sigs.k8s.io/controller-runtime v0.24.1
 )
 
