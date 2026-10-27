@@ -22,7 +22,7 @@ tool (
 require (
 	github.com/google/uuid v1.6.0
 	github.com/katallaxie/pkg v0.7.11
-	github.com/nats-io/nats.go v1.54.0
+	github.com/nats-io/nats.go v1.55.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
 	github.com/zeiss/pkg v0.2.4
