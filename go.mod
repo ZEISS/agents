@@ -29,7 +29,7 @@ require (
 	github.com/zeiss/prompts v0.0.0-20260809105640-fc1e77700f15
 	go.yaml.in/yaml/v2 v2.4.5
 	k8s.io/api v0.37.2
-	k8s.io/apimachinery v0.37.2
+	k8s.io/apimachinery v0.37.3
 	k8s.io/client-go v0.37.2
 	sigs.k8s.io/controller-runtime v0.25.3
 )
