@@ -21,7 +21,7 @@ require (
 	github.com/qdrant/go-client v1.20.5
 	github.com/sashabaranov/go-openai v1.44.0
 	github.com/stretchr/testify v1.12.1
-	github.com/weaviate/weaviate v1.27.0
+	github.com/weaviate/weaviate v1.38.0
 	github.com/weaviate/weaviate-go-client/v4 v4.16.1
 	github.com/zeiss/pkg v0.2.4
 	github.com/zeiss/prompts v0.0.0-20261212225028-e2c975807a6f
