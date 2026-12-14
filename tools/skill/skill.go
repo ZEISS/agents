@@ -1,3 +1,4 @@
+// Package skill provides the `skill` tool for the agents.
 package skill
 
 import (
@@ -25,7 +26,7 @@ type Tool struct {
 }
 
 // New creates a new `skill` tool with the given options.
-func New(catalog skills.Catalog, opts ...Opt) *Tool {
+func New(opts ...Opt) *Tool {
 	options := new(Opts)
 	for _, opt := range opts {
 		opt(options)

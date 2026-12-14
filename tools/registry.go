@@ -47,7 +47,12 @@ func (r *RegistryImpl) Get(name string) (Tool, bool) {
 		return nil, false
 	}
 
-	return tool.(Tool), ok
+	t, ok := tool.(Tool)
+	if !ok {
+		return nil, false
+	}
+
+	return t, ok
 }
 
 // List returns all registered tools.
@@ -55,7 +60,13 @@ func (r *RegistryImpl) List() []Tool {
 	var tools []Tool
 
 	r.tools.Range(func(_, tool any) bool {
-		tools = slices.Append(tools, tool.(Tool))
+		t, ok := tool.(Tool)
+		if !ok {
+			return false
+		}
+
+		tools = slices.Append(tools, t)
+
 		return true
 	})
 

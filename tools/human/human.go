@@ -1,3 +1,4 @@
+// Package human provides the human interaction tool for the agent.
 package human
 
 const (
@@ -15,6 +16,7 @@ type Input struct {
 // Feedback defines the feedback to be collected from the user.
 type Feedback struct {
 	// Header is the question to be asked to the user.
+	//nolint
 	Header string `json:"header" jsonschema:"description=A short label (max. 100 characters) to identify the feedback question."`
 	// Question is the question to be asked to the user.
 	Question string `json:"question" jsonschema:"description=The question to be asked to the human."`

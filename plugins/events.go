@@ -1,28 +1,31 @@
 package plugins
 
-import "github.com/katallaxie/pkg/utilx"
+import "github.com/zeiss/pkg/utilx"
 
-type isPluginEvent interface {
+// IsPluginEvent is an interface that marks a plugin event.
+type IsPluginEvent interface {
 	isPluginEvent()
 }
 
 // NewPluginEvent returns a new PluginEvent.
-func NewPluginEvent(event isPluginEvent) *PluginEvent {
+func NewPluginEvent(event IsPluginEvent) *PluginEvent {
 	return &PluginEvent{Event: event}
 }
 
 // PluginEvent is a struct that holds a plugin event.
 type PluginEvent struct {
-	Event isPluginEvent
+	Event IsPluginEvent
 }
 
-func (e PluginEvent) IsPluginEvent() {}
+// IsPluginEvent is a marker method to indicate that the event is a plugin event.
+func (e *PluginEvent) IsPluginEvent() {}
 
 // GetEvent returns the plugin event.
-func (e *PluginEvent) GetEvent() isPluginEvent {
+func (e *PluginEvent) GetEvent() IsPluginEvent {
 	if utilx.NotNil(e) {
 		return e.Event
 	}
+
 	return nil
 }
 

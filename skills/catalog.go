@@ -23,7 +23,7 @@ type CatalogImpl struct {
 // CatalogOpt represents options for creating a Catalog.
 type CatalogOpt func(*CatalogImplOpts)
 
-// CatalogOpts is a slice of CatalogOpt functions.
+// CatalogImplOpts is a slice of CatalogOpt functions.
 type CatalogImplOpts struct {
 	// Roots is the list of root directories to scan for skills.
 	Roots []string
@@ -76,7 +76,13 @@ func (c *CatalogImpl) Skills() []Skill {
 	var skills []Skill
 
 	c.skills.Range(func(_, skill any) bool {
-		skills = append(skills, skill.(Skill))
+		s, ok := skill.(Skill)
+		if !ok {
+			return false
+		}
+
+		skills = append(skills, s)
+
 		return true
 	})
 

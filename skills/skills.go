@@ -182,7 +182,7 @@ func LoadSkills(path string) ([]Skill, error) {
 	skills := make([]Skill, 0)
 	parser := NewParser()
 
-	err := filepath.WalkDir(path, func(path string, d fs.DirEntry, err error) error {
+	err := filepath.WalkDir(path, func(_ string, d fs.DirEntry, _ error) error {
 		if d.IsDir() {
 			return nil
 		}
@@ -195,6 +195,7 @@ func LoadSkills(path string) ([]Skill, error) {
 		if errr != nil {
 			return errr
 		}
+
 		skills = append(skills, skill)
 
 		return nil

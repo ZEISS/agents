@@ -26,7 +26,10 @@ func NewFunctionCallerImpl(registry Registry) *FunctionCallerImpl {
 }
 
 // Call runs the tools with the given function calls and returns the results as input messages.
-func (f *FunctionCallerImpl) Call(ctx context.Context, calls ...prompts.OutputFunctionCall) ([]prompts.MessageContent, error) {
+func (f *FunctionCallerImpl) Call(
+	_ context.Context,
+	_ ...prompts.OutputFunctionCall,
+) ([]prompts.MessageContent, error) {
 	// g, gctx := errgroup.WithContext(ctx)
 
 	// var results []prompts.MessageContent

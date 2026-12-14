@@ -1,20 +1,31 @@
-// Package memory provides memory management for agents.
+// Copyright 2026 ZEISS Group (@katallaxie)
+// Copyright 2026 Simone Vellei
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package memory defines the Memory interface for conversational context storage.
 package memory
 
 import (
 	"context"
 
-	"github.com/zeiss/prompts"
+	"github.com/zeiss/agents/llm"
 )
 
-// Memory is the interface for memory management.
+// Memory defines the interface for storing and retrieving conversation history or other
+// relevant information across agent interactions.
 type Memory interface {
-	// Store stores the given messages in the memory.
-	Store(ctx context.Context, messages []prompts.Prompt) error
-	// Get retrieves the messages from the memory.
-	Get(ctx context.Context, limit int) ([]prompts.Prompt, error)
-	// Search searches the memory for messages matching the given query.
-	Search(ctx context.Context, query string, limit int) ([]prompts.Prompt, error)
-	// Clear clears the memory.
+	Save(ctx context.Context, messages []llm.Message) error
+	Retrieve(ctx context.Context, query string) ([]llm.Message, error)
 	Clear(ctx context.Context) error
 }

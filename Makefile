@@ -1,27 +1,32 @@
 .DEFAULT_GOAL := build
 
+VERSION 				?= latest
+
 # Go variables
-GO 				?= go
-GO_TOOL 		?= $(GO) tool
-GO_KUSTOMIZE 	?= $(GO_TOOL) sigs.k8s.io/kustomize/kustomize/v5
-GO_RELEASER 	?= $(GO_TOOL) github.com/goreleaser/goreleaser/v2
-GO_LINT 		?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
-GO_TEST 		?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
-GO_KIND			?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
+GO 						?= go
+GO_RELEASER 			?= $(GO_TOOL) github.com/goreleaser/goreleaser/v2
+GO_LINT 				?= $(GO_TOOL) github.com/golangci/golangci-lint/v2/cmd/golangci-lint
+GO_TOOL 				?= $(GO) tool
+GO_TEST 				?= $(GO_TOOL) gotest.tools/gotestsum --format pkgname
+GO_AIR 					?= $(GO_TOOL) github.com/air-verse/air
+GO_KIND 				?= $(GO_TOOL) sigs.k8s.io/kind/cmd/kind
 
-# Variables
-BASE_DIR		?= $(CURDIR)
+.PHONY: release
+release: ## Release the binary file.
+	$(GO_RELEASER) release --clean
 
-ARGS = $(foreach a,$($(subst -,_,$1)_args),$(if $(value $a),$a="$($a)"))
+.PHONY: release-server
+release-server: ## Release the server binary file.
+	$(GO_RELEASER) release --clean --config .goreleaser.server.yml
 
-.PHONY: build
-build: ## Build the binary file.
-	$(GO_RELEASER) build --snapshot --clean
+.PHONY: nightly
+nightly: ## Release the nightly binary file.
+	$(GO_RELEASER) release --clean --config .goreleaser-nightly.yml --skip validate,announce
 
 .PHONY: generate
-generate: mocks ## Generate code.
+generate: ## Generate code.
+	$(GO) run api/gen.go openapi > api/api.yml
 	$(GO) generate ./...
-	$(GO_KUSTOMIZE) build manifests/crd > $(BASE_DIR)/helm/charts/agents-operator/crds/crds.yaml
 
 .PHONY: docs
 docs: ## Generate CRD documentation.
@@ -29,7 +34,7 @@ docs: ## Generate CRD documentation.
 
 .PHONY: mocks
 mocks: ## Generate mocks.
-	$(GO_TOOL) github.com/vektra/mockery/v3
+	$(GO_TOOL) github.com/vektra/mockery/v2
 
 .PHONY: fmt
 fmt: ## Run go fmt against code.
@@ -45,16 +50,16 @@ test: fmt vet ## Run tests.
 	$(GO_TEST) --junitfile .test/reports/unit-test.xml -- -race ./... -count=1 -short -cover -coverprofile .test/reports/unit-test-coverage.out
 
 .PHONY: lint
-lint: ## Run lint.
+lint: fmt ## Run lint.
 	$(GO_LINT) run --timeout 5m -c .golangci.yml
 
 .PHONY: fix
 fix: ## Run lint auto-fixes.
 	$(GO_LINT) run --fix --timeout 5m -c .golangci.yml
 
-.PHONY: kind-setup
-kind-setup: ## Run kind setup.
-	$(GO_KIND) create cluster --config cluster.yaml
+.PHONY: secret
+secret: ## Generate a new secret.
+	openssl rand -base64 12
 
 .PHONY: clean
 clean: ## Remove previous build.

@@ -1,22 +1,7 @@
 # 🤖 Agents
 
-[![Test & Lint](https://github.com/zeiss/agents/actions/workflows/main.yml/badge.svg)](https://github.com/zeiss/agents/actions/workflows/main.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/zeiss/agents.svg)](https://pkg.go.dev/github.com/zeiss/agents)
-[![Go Report Card](https://goreportcard.com/badge/github.com/zeiss/agents)](https://goreportcard.com/report/github.com/zeiss/agents)
-[![Taylor Swift](https://img.shields.io/badge/secured%20by-taylor%20swift-brightgreen.svg)](https://twitter.com/SwiftOnSecurity)
-[![Volkswagen](https://auchenberg.github.io/volkswagen/volkswargen_ci.svg?v=1)](https://github.com/auchenberg/volkswagen)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+## Acknowledgments
 
-A modern framework to build multi-agent systems.
+Forked from [henomis/phero](https://github.com/henomis/phero) made with ❤️ by [Simone Vellei](https://github.com/henomis).
 
----
-
-## Installation
-
-```bash
-go get github.com/zeiss/agents
-```
-
-## License
-
-[MIT](/LICENSE)
+## Links
