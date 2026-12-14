@@ -8,7 +8,7 @@ import (
 	"context"
 
 	mock "github.com/stretchr/testify/mock"
-	"github.com/zeiss/prompts"
+	"github.com/zeiss/agents/llm"
 )
 
 // NewMockMemory creates a new instance of MockMemory. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
@@ -89,116 +89,47 @@ func (_c *MockMemory_Clear_Call) RunAndReturn(run func(ctx context.Context) erro
 	return _c
 }
 
-// Get provides a mock function for the type MockMemory
-func (_mock *MockMemory) Get(ctx context.Context, limit int) ([]prompts.Prompt, error) {
-	ret := _mock.Called(ctx, limit)
+// Retrieve provides a mock function for the type MockMemory
+func (_mock *MockMemory) Retrieve(ctx context.Context, query string) ([]llm.Message, error) {
+	ret := _mock.Called(ctx, query)
 
 	if len(ret) == 0 {
-		panic("no return value specified for Get")
+		panic("no return value specified for Retrieve")
 	}
 
-	var r0 []prompts.Prompt
+	var r0 []llm.Message
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) ([]prompts.Prompt, error)); ok {
-		return returnFunc(ctx, limit)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ([]llm.Message, error)); ok {
+		return returnFunc(ctx, query)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, int) []prompts.Prompt); ok {
-		r0 = returnFunc(ctx, limit)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) []llm.Message); ok {
+		r0 = returnFunc(ctx, query)
 	} else {
 		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]prompts.Prompt)
+			r0 = ret.Get(0).([]llm.Message)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, int) error); ok {
-		r1 = returnFunc(ctx, limit)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = returnFunc(ctx, query)
 	} else {
 		r1 = ret.Error(1)
 	}
 	return r0, r1
 }
 
-// MockMemory_Get_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Get'
-type MockMemory_Get_Call struct {
+// MockMemory_Retrieve_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Retrieve'
+type MockMemory_Retrieve_Call struct {
 	*mock.Call
 }
 
-// Get is a helper method to define mock.On call
-//   - ctx context.Context
-//   - limit int
-func (_e *MockMemory_Expecter) Get(ctx interface{}, limit interface{}) *MockMemory_Get_Call {
-	return &MockMemory_Get_Call{Call: _e.mock.On("Get", ctx, limit)}
-}
-
-func (_c *MockMemory_Get_Call) Run(run func(ctx context.Context, limit int)) *MockMemory_Get_Call {
-	_c.Call.Run(func(args mock.Arguments) {
-		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
-		}
-		var arg1 int
-		if args[1] != nil {
-			arg1 = args[1].(int)
-		}
-		run(
-			arg0,
-			arg1,
-		)
-	})
-	return _c
-}
-
-func (_c *MockMemory_Get_Call) Return(prompts1 []prompts.Prompt, err error) *MockMemory_Get_Call {
-	_c.Call.Return(prompts1, err)
-	return _c
-}
-
-func (_c *MockMemory_Get_Call) RunAndReturn(run func(ctx context.Context, limit int) ([]prompts.Prompt, error)) *MockMemory_Get_Call {
-	_c.Call.Return(run)
-	return _c
-}
-
-// Search provides a mock function for the type MockMemory
-func (_mock *MockMemory) Search(ctx context.Context, query string, limit int) ([]prompts.Prompt, error) {
-	ret := _mock.Called(ctx, query, limit)
-
-	if len(ret) == 0 {
-		panic("no return value specified for Search")
-	}
-
-	var r0 []prompts.Prompt
-	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int) ([]prompts.Prompt, error)); ok {
-		return returnFunc(ctx, query, limit)
-	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int) []prompts.Prompt); ok {
-		r0 = returnFunc(ctx, query, limit)
-	} else {
-		if ret.Get(0) != nil {
-			r0 = ret.Get(0).([]prompts.Prompt)
-		}
-	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, string, int) error); ok {
-		r1 = returnFunc(ctx, query, limit)
-	} else {
-		r1 = ret.Error(1)
-	}
-	return r0, r1
-}
-
-// MockMemory_Search_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Search'
-type MockMemory_Search_Call struct {
-	*mock.Call
-}
-
-// Search is a helper method to define mock.On call
+// Retrieve is a helper method to define mock.On call
 //   - ctx context.Context
 //   - query string
-//   - limit int
-func (_e *MockMemory_Expecter) Search(ctx interface{}, query interface{}, limit interface{}) *MockMemory_Search_Call {
-	return &MockMemory_Search_Call{Call: _e.mock.On("Search", ctx, query, limit)}
+func (_e *MockMemory_Expecter) Retrieve(ctx interface{}, query interface{}) *MockMemory_Retrieve_Call {
+	return &MockMemory_Retrieve_Call{Call: _e.mock.On("Retrieve", ctx, query)}
 }
 
-func (_c *MockMemory_Search_Call) Run(run func(ctx context.Context, query string, limit int)) *MockMemory_Search_Call {
+func (_c *MockMemory_Retrieve_Call) Run(run func(ctx context.Context, query string)) *MockMemory_Retrieve_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -208,39 +139,34 @@ func (_c *MockMemory_Search_Call) Run(run func(ctx context.Context, query string
 		if args[1] != nil {
 			arg1 = args[1].(string)
 		}
-		var arg2 int
-		if args[2] != nil {
-			arg2 = args[2].(int)
-		}
 		run(
 			arg0,
 			arg1,
-			arg2,
 		)
 	})
 	return _c
 }
 
-func (_c *MockMemory_Search_Call) Return(prompts1 []prompts.Prompt, err error) *MockMemory_Search_Call {
-	_c.Call.Return(prompts1, err)
+func (_c *MockMemory_Retrieve_Call) Return(messages []llm.Message, err error) *MockMemory_Retrieve_Call {
+	_c.Call.Return(messages, err)
 	return _c
 }
 
-func (_c *MockMemory_Search_Call) RunAndReturn(run func(ctx context.Context, query string, limit int) ([]prompts.Prompt, error)) *MockMemory_Search_Call {
+func (_c *MockMemory_Retrieve_Call) RunAndReturn(run func(ctx context.Context, query string) ([]llm.Message, error)) *MockMemory_Retrieve_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
-// Store provides a mock function for the type MockMemory
-func (_mock *MockMemory) Store(ctx context.Context, messages []prompts.Prompt) error {
+// Save provides a mock function for the type MockMemory
+func (_mock *MockMemory) Save(ctx context.Context, messages []llm.Message) error {
 	ret := _mock.Called(ctx, messages)
 
 	if len(ret) == 0 {
-		panic("no return value specified for Store")
+		panic("no return value specified for Save")
 	}
 
 	var r0 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, []prompts.Prompt) error); ok {
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []llm.Message) error); ok {
 		r0 = returnFunc(ctx, messages)
 	} else {
 		r0 = ret.Error(0)
@@ -248,27 +174,27 @@ func (_mock *MockMemory) Store(ctx context.Context, messages []prompts.Prompt) e
 	return r0
 }
 
-// MockMemory_Store_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Store'
-type MockMemory_Store_Call struct {
+// MockMemory_Save_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Save'
+type MockMemory_Save_Call struct {
 	*mock.Call
 }
 
-// Store is a helper method to define mock.On call
+// Save is a helper method to define mock.On call
 //   - ctx context.Context
-//   - messages []prompts.Prompt
-func (_e *MockMemory_Expecter) Store(ctx interface{}, messages interface{}) *MockMemory_Store_Call {
-	return &MockMemory_Store_Call{Call: _e.mock.On("Store", ctx, messages)}
+//   - messages []llm.Message
+func (_e *MockMemory_Expecter) Save(ctx interface{}, messages interface{}) *MockMemory_Save_Call {
+	return &MockMemory_Save_Call{Call: _e.mock.On("Save", ctx, messages)}
 }
 
-func (_c *MockMemory_Store_Call) Run(run func(ctx context.Context, messages []prompts.Prompt)) *MockMemory_Store_Call {
+func (_c *MockMemory_Save_Call) Run(run func(ctx context.Context, messages []llm.Message)) *MockMemory_Save_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 []prompts.Prompt
+		var arg1 []llm.Message
 		if args[1] != nil {
-			arg1 = args[1].([]prompts.Prompt)
+			arg1 = args[1].([]llm.Message)
 		}
 		run(
 			arg0,
@@ -278,12 +204,354 @@ func (_c *MockMemory_Store_Call) Run(run func(ctx context.Context, messages []pr
 	return _c
 }
 
-func (_c *MockMemory_Store_Call) Return(err error) *MockMemory_Store_Call {
+func (_c *MockMemory_Save_Call) Return(err error) *MockMemory_Save_Call {
 	_c.Call.Return(err)
 	return _c
 }
 
-func (_c *MockMemory_Store_Call) RunAndReturn(run func(ctx context.Context, messages []prompts.Prompt) error) *MockMemory_Store_Call {
+func (_c *MockMemory_Save_Call) RunAndReturn(run func(ctx context.Context, messages []llm.Message) error) *MockMemory_Save_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// NewMockSnapshotStore creates a new instance of MockSnapshotStore. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
+// The first argument is typically a *testing.T value.
+func NewMockSnapshotStore(t interface {
+	mock.TestingT
+	Cleanup(func())
+}) *MockSnapshotStore {
+	mock := &MockSnapshotStore{}
+	mock.Mock.Test(t)
+
+	t.Cleanup(func() { mock.AssertExpectations(t) })
+
+	return mock
+}
+
+// MockSnapshotStore is an autogenerated mock type for the SnapshotStore type
+type MockSnapshotStore struct {
+	mock.Mock
+}
+
+type MockSnapshotStore_Expecter struct {
+	mock *mock.Mock
+}
+
+func (_m *MockSnapshotStore) EXPECT() *MockSnapshotStore_Expecter {
+	return &MockSnapshotStore_Expecter{mock: &_m.Mock}
+}
+
+// Clear provides a mock function for the type MockSnapshotStore
+func (_mock *MockSnapshotStore) Clear(ctx context.Context) error {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for Clear")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context) error); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockSnapshotStore_Clear_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Clear'
+type MockSnapshotStore_Clear_Call struct {
+	*mock.Call
+}
+
+// Clear is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockSnapshotStore_Expecter) Clear(ctx interface{}) *MockSnapshotStore_Clear_Call {
+	return &MockSnapshotStore_Clear_Call{Call: _e.mock.On("Clear", ctx)}
+}
+
+func (_c *MockSnapshotStore_Clear_Call) Run(run func(ctx context.Context)) *MockSnapshotStore_Clear_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSnapshotStore_Clear_Call) Return(err error) *MockSnapshotStore_Clear_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockSnapshotStore_Clear_Call) RunAndReturn(run func(ctx context.Context) error) *MockSnapshotStore_Clear_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// LoadSnapshot provides a mock function for the type MockSnapshotStore
+func (_mock *MockSnapshotStore) LoadSnapshot(ctx context.Context) (*Snapshot, []LoggedMessage, error) {
+	ret := _mock.Called(ctx)
+
+	if len(ret) == 0 {
+		panic("no return value specified for LoadSnapshot")
+	}
+
+	var r0 *Snapshot
+	var r1 []LoggedMessage
+	var r2 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context) (*Snapshot, []LoggedMessage, error)); ok {
+		return returnFunc(ctx)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context) *Snapshot); ok {
+		r0 = returnFunc(ctx)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*Snapshot)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context) []LoggedMessage); ok {
+		r1 = returnFunc(ctx)
+	} else {
+		if ret.Get(1) != nil {
+			r1 = ret.Get(1).([]LoggedMessage)
+		}
+	}
+	if returnFunc, ok := ret.Get(2).(func(context.Context) error); ok {
+		r2 = returnFunc(ctx)
+	} else {
+		r2 = ret.Error(2)
+	}
+	return r0, r1, r2
+}
+
+// MockSnapshotStore_LoadSnapshot_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'LoadSnapshot'
+type MockSnapshotStore_LoadSnapshot_Call struct {
+	*mock.Call
+}
+
+// LoadSnapshot is a helper method to define mock.On call
+//   - ctx context.Context
+func (_e *MockSnapshotStore_Expecter) LoadSnapshot(ctx interface{}) *MockSnapshotStore_LoadSnapshot_Call {
+	return &MockSnapshotStore_LoadSnapshot_Call{Call: _e.mock.On("LoadSnapshot", ctx)}
+}
+
+func (_c *MockSnapshotStore_LoadSnapshot_Call) Run(run func(ctx context.Context)) *MockSnapshotStore_LoadSnapshot_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		run(
+			arg0,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSnapshotStore_LoadSnapshot_Call) Return(snapshot *Snapshot, loggedMessages []LoggedMessage, err error) *MockSnapshotStore_LoadSnapshot_Call {
+	_c.Call.Return(snapshot, loggedMessages, err)
+	return _c
+}
+
+func (_c *MockSnapshotStore_LoadSnapshot_Call) RunAndReturn(run func(ctx context.Context) (*Snapshot, []LoggedMessage, error)) *MockSnapshotStore_LoadSnapshot_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// Retrieve provides a mock function for the type MockSnapshotStore
+func (_mock *MockSnapshotStore) Retrieve(ctx context.Context, query string) ([]llm.Message, error) {
+	ret := _mock.Called(ctx, query)
+
+	if len(ret) == 0 {
+		panic("no return value specified for Retrieve")
+	}
+
+	var r0 []llm.Message
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) ([]llm.Message, error)); ok {
+		return returnFunc(ctx, query)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) []llm.Message); ok {
+		r0 = returnFunc(ctx, query)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).([]llm.Message)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string) error); ok {
+		r1 = returnFunc(ctx, query)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// MockSnapshotStore_Retrieve_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Retrieve'
+type MockSnapshotStore_Retrieve_Call struct {
+	*mock.Call
+}
+
+// Retrieve is a helper method to define mock.On call
+//   - ctx context.Context
+//   - query string
+func (_e *MockSnapshotStore_Expecter) Retrieve(ctx interface{}, query interface{}) *MockSnapshotStore_Retrieve_Call {
+	return &MockSnapshotStore_Retrieve_Call{Call: _e.mock.On("Retrieve", ctx, query)}
+}
+
+func (_c *MockSnapshotStore_Retrieve_Call) Run(run func(ctx context.Context, query string)) *MockSnapshotStore_Retrieve_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSnapshotStore_Retrieve_Call) Return(messages []llm.Message, err error) *MockSnapshotStore_Retrieve_Call {
+	_c.Call.Return(messages, err)
+	return _c
+}
+
+func (_c *MockSnapshotStore_Retrieve_Call) RunAndReturn(run func(ctx context.Context, query string) ([]llm.Message, error)) *MockSnapshotStore_Retrieve_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// Save provides a mock function for the type MockSnapshotStore
+func (_mock *MockSnapshotStore) Save(ctx context.Context, messages []llm.Message) error {
+	ret := _mock.Called(ctx, messages)
+
+	if len(ret) == 0 {
+		panic("no return value specified for Save")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, []llm.Message) error); ok {
+		r0 = returnFunc(ctx, messages)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockSnapshotStore_Save_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'Save'
+type MockSnapshotStore_Save_Call struct {
+	*mock.Call
+}
+
+// Save is a helper method to define mock.On call
+//   - ctx context.Context
+//   - messages []llm.Message
+func (_e *MockSnapshotStore_Expecter) Save(ctx interface{}, messages interface{}) *MockSnapshotStore_Save_Call {
+	return &MockSnapshotStore_Save_Call{Call: _e.mock.On("Save", ctx, messages)}
+}
+
+func (_c *MockSnapshotStore_Save_Call) Run(run func(ctx context.Context, messages []llm.Message)) *MockSnapshotStore_Save_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 []llm.Message
+		if args[1] != nil {
+			arg1 = args[1].([]llm.Message)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSnapshotStore_Save_Call) Return(err error) *MockSnapshotStore_Save_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockSnapshotStore_Save_Call) RunAndReturn(run func(ctx context.Context, messages []llm.Message) error) *MockSnapshotStore_Save_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SaveSnapshot provides a mock function for the type MockSnapshotStore
+func (_mock *MockSnapshotStore) SaveSnapshot(ctx context.Context, s Snapshot, upTo Cursor, prev *Snapshot) error {
+	ret := _mock.Called(ctx, s, upTo, prev)
+
+	if len(ret) == 0 {
+		panic("no return value specified for SaveSnapshot")
+	}
+
+	var r0 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, Snapshot, Cursor, *Snapshot) error); ok {
+		r0 = returnFunc(ctx, s, upTo, prev)
+	} else {
+		r0 = ret.Error(0)
+	}
+	return r0
+}
+
+// MockSnapshotStore_SaveSnapshot_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SaveSnapshot'
+type MockSnapshotStore_SaveSnapshot_Call struct {
+	*mock.Call
+}
+
+// SaveSnapshot is a helper method to define mock.On call
+//   - ctx context.Context
+//   - s Snapshot
+//   - upTo Cursor
+//   - prev *Snapshot
+func (_e *MockSnapshotStore_Expecter) SaveSnapshot(ctx interface{}, s interface{}, upTo interface{}, prev interface{}) *MockSnapshotStore_SaveSnapshot_Call {
+	return &MockSnapshotStore_SaveSnapshot_Call{Call: _e.mock.On("SaveSnapshot", ctx, s, upTo, prev)}
+}
+
+func (_c *MockSnapshotStore_SaveSnapshot_Call) Run(run func(ctx context.Context, s Snapshot, upTo Cursor, prev *Snapshot)) *MockSnapshotStore_SaveSnapshot_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 Snapshot
+		if args[1] != nil {
+			arg1 = args[1].(Snapshot)
+		}
+		var arg2 Cursor
+		if args[2] != nil {
+			arg2 = args[2].(Cursor)
+		}
+		var arg3 *Snapshot
+		if args[3] != nil {
+			arg3 = args[3].(*Snapshot)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockSnapshotStore_SaveSnapshot_Call) Return(err error) *MockSnapshotStore_SaveSnapshot_Call {
+	_c.Call.Return(err)
+	return _c
+}
+
+func (_c *MockSnapshotStore_SaveSnapshot_Call) RunAndReturn(run func(ctx context.Context, s Snapshot, upTo Cursor, prev *Snapshot) error) *MockSnapshotStore_SaveSnapshot_Call {
 	_c.Call.Return(run)
 	return _c
 }

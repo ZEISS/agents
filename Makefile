@@ -24,8 +24,7 @@ nightly: ## Release the nightly binary file.
 	$(GO_RELEASER) release --clean --config .goreleaser-nightly.yml --skip validate,announce
 
 .PHONY: generate
-generate: ## Generate code.
-	$(GO) run api/gen.go openapi > api/api.yml
+generate: mocks ## Generate code.
 	$(GO) generate ./...
 
 .PHONY: docs
@@ -34,7 +33,7 @@ docs: ## Generate CRD documentation.
 
 .PHONY: mocks
 mocks: ## Generate mocks.
-	$(GO_TOOL) github.com/vektra/mockery/v2
+	$(GO_TOOL) github.com/vektra/mockery/v3
 
 .PHONY: fmt
 fmt: ## Run go fmt against code.
