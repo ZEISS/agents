@@ -12,7 +12,7 @@ tool (
 
 require (
 	github.com/a2aproject/a2a-go/v2 v2.9.0
-	github.com/go-openapi/strfmt v0.27.5
+	github.com/go-openapi/strfmt v0.28.1
 	github.com/google/uuid v1.6.0
 	github.com/invopop/jsonschema v0.14.0
 	github.com/jackc/pgx/v5 v5.13.0
